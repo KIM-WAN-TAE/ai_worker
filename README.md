@@ -1,5 +1,52 @@
 # ROBOTIS AI Worker ROS 2 Packages
 
+## ROS 2 package overview
+
+AI Worker combines a robot description, model-specific launch files, controllers and teleoperation tools. The Gazebo launch below exercises the simulated SG2 path.
+
+**Fork and contribution** · The default branch tracks ROBOTIS packages. My work is on [SG2 relative teleoperation](https://github.com/KIM-WAN-TAE/ai_worker/tree/rl_intern_sg2) and [F2 waypoint planning](https://github.com/KIM-WAN-TAE/ai_worker/tree/rl_intern). Each branch includes its own run instructions.
+
+[`ffw_sg2_follower_ai_gazebo.launch.py`](ffw_bringup/launch/ffw_sg2_follower_ai_gazebo.launch.py) · [`ffw_description/`](ffw_description/) · [`ffw_robot_manager.cpp`](ffw_robot_manager/src/ffw_robot_manager.cpp) · [`ffw_teleop/`](ffw_teleop/)
+
+## System architecture
+
+The launch file selects the robot model and world, loads the description and starts controllers. Joint state feedback is the first signal to check before introducing a command source.
+
+```mermaid
+flowchart TD
+    A["SG2 Gazebo launch"] --> B["Robot description"]
+    B --> C["Simulated follower"]
+    A --> D["Controller manager"]
+    D -->|joint targets| C
+    C -->|state| E["Joint state broadcaster"]
+```
+
+## Quick start
+
+<details>
+<summary>Get this branch</summary>
+
+```bash
+git clone --branch main --single-branch https://github.com/KIM-WAN-TAE/ai_worker.git
+cd ai_worker
+```
+
+</details>
+
+Run from the repository root.
+
+```bash
+colcon list --base-paths . --names-only
+```
+
+With ROS 2 and colcon installed, look for `ffw_bringup`, `ffw_description` and `ffw_robot_manager`. Package discovery does not launch drivers.
+
+### Run the system
+
+Install the matching ROS 2 and Gazebo dependencies in a workspace. Build with `colcon build --packages-up-to ffw_bringup`, run `source install/setup.bash`, then `ros2 launch ffw_bringup ffw_sg2_follower_ai_gazebo.launch.py`. In a second sourced terminal, inspect `ros2 topic list` for joint feedback.
+
+---
+
 This repository contains the official ROS 2 packages for the ROBOTIS AI Worker platform. These packages provide the necessary interfaces and tools to control the robot, integrate with its sensors, and develop physical AI applications, including those utilizing frameworks like LeRobot. For detailed usage instructions, please refer to the documentation below.
   - [Documentation for AI Worker](https://ai.robotis.com/)
 
