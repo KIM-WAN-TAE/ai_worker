@@ -2,11 +2,21 @@
 
 ## ROS 2 package overview
 
-AI Worker combines a robot description, model-specific launch files, controllers and teleoperation tools. The Gazebo launch below exercises the simulated SG2 path.
+Use the SG2 Gazebo launch to check the simulated follower before adding a teleoperation device or a learned policy. It brings the robot model, controllers and joint feedback into one ROS 2 session.
+
+> **Example** · If the robot appears but its joint state never changes, inspect the active controllers and feedback topic before debugging the policy. A visible model alone only confirms that the description loaded.
+
+## How it works
+
+| Source by feature | What the code does |
+| --- | --- |
+| [Choose the model](ffw_description/) | Check the links, joints and joint names that the simulated follower exposes. |
+| [Start simulation](ffw_bringup/launch/ffw_sg2_follower_ai_gazebo.launch.py) | Load the chosen world and robot description, spawn the follower and start its controllers. |
+| [Add an input](ffw_teleop/) | Once joint states are available, choose the teleoperation path that matches the model and input device. |
 
 **Fork and contribution** · The default branch tracks ROBOTIS packages. My work is on [SG2 relative teleoperation](https://github.com/KIM-WAN-TAE/ai_worker/tree/rl_intern_sg2) and [F2 waypoint planning](https://github.com/KIM-WAN-TAE/ai_worker/tree/rl_intern). Each branch includes its own run instructions.
 
-[`ffw_sg2_follower_ai_gazebo.launch.py`](ffw_bringup/launch/ffw_sg2_follower_ai_gazebo.launch.py) · [`ffw_description/`](ffw_description/) · [`ffw_robot_manager.cpp`](ffw_robot_manager/src/ffw_robot_manager.cpp) · [`ffw_teleop/`](ffw_teleop/)
+[Architecture](#system-architecture) · [Quick start](#quick-start)
 
 ## System architecture
 
@@ -20,6 +30,13 @@ flowchart TD
     D -->|joint targets| C
     C -->|state| E["Joint state broadcaster"]
 ```
+
+<details>
+<summary>Source files</summary>
+
+[`ffw_sg2_follower_ai_gazebo.launch.py`](ffw_bringup/launch/ffw_sg2_follower_ai_gazebo.launch.py) · [`ffw_description/`](ffw_description/) · [`ffw_robot_manager.cpp`](ffw_robot_manager/src/ffw_robot_manager.cpp) · [`ffw_teleop/`](ffw_teleop/)
+
+</details>
 
 ## Quick start
 
