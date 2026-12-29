@@ -2,11 +2,21 @@
 
 ## SG2 · Operator handoff
 
-The operator can take over from a learned policy. The bridge maps motion relative to a reference pose and the arbiter decides which source reaches the follower.
+Use this branch when an operator needs to correct a policy mid-task without first moving the handheld leader to match the follower.
+
+> **Example** · Suppose the operator takes over just above a screw. The follower’s current pose becomes the starting point. Moving the leader from there changes the target relative to that pose.
+
+## How it works
+
+| Source by feature | What the code does |
+| --- | --- |
+| [Capture a reference](official_relative_teleop/scripts/compatibility_bridge.py) | Check the selected source and freshness of measured feedback before forwarding relative motion. |
+| [Select commands](ffw_bringup/ffw_bringup/command_source_arbiter.py) | Route the active source to the follower so that policy and operator targets do not compete. |
+| [Test a path](waypoint_telep/scripts/waypoint_curve_generator.py) | Generate an interpolated path separately to check its shape before testing a live handoff. |
 
 **Fork and contribution** · I integrated relative teleoperation, camera zoom and command arbitration. The [isolated SG2 timing example](https://github.com/KIM-WAN-TAE/sg2-screw-insertion) exercises policy delays separately.
 
-[`compatibility_bridge.py`](official_relative_teleop/scripts/compatibility_bridge.py) · [`command_source_arbiter.py`](ffw_bringup/ffw_bringup/command_source_arbiter.py) · [`waypoint_curve_generator.py`](waypoint_telep/scripts/waypoint_curve_generator.py) · [`waypoint_telep.launch.py`](waypoint_telep/launch/waypoint_telep.launch.py)
+[Architecture](#system-architecture) · [Quick start](#quick-start)
 
 ## System architecture
 
@@ -20,6 +30,13 @@ flowchart TD
     C -->|selected target| E["SG2 follower"]
     E -->|measured pose| B
 ```
+
+<details>
+<summary>Source files</summary>
+
+[`compatibility_bridge.py`](official_relative_teleop/scripts/compatibility_bridge.py) · [`command_source_arbiter.py`](ffw_bringup/ffw_bringup/command_source_arbiter.py) · [`waypoint_curve_generator.py`](waypoint_telep/scripts/waypoint_curve_generator.py) · [`waypoint_telep.launch.py`](waypoint_telep/launch/waypoint_telep.launch.py)
+
+</details>
 
 ## Quick start
 
