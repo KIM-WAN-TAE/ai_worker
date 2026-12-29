@@ -2,11 +2,21 @@
 
 ## F2 · Bimanual waypoint planning
 
-An operator edits left and right arm waypoints, checks the interpolated path and controls when a planned segment may be published.
+Use this editor to change how two arms approach a task and inspect their intermediate poses before sending movement commands.
+
+> **Example** · If a wrist passes too close to a fixture between two acceptable endpoints, add an intermediate anchor and preview the revised segment with publishing disabled.
+
+## How it works
+
+| Source by feature | What the code does |
+| --- | --- |
+| [Edit anchors](waypoint_telep/scripts/waypoint_telep_ui.py) | Set left and right arm targets and adjust the segment timing. |
+| [Generate a curve](waypoint_telep/scripts/waypoint_curve_generator.py) | Interpolate between anchors and solve for intermediate joint configurations. Inspect the path between the endpoints. |
+| [Control output](waypoint_telep/launch/waypoint_telep.launch.py) | Launch with `publish_enabled:=false` to review the plan without publishing it to a follower. |
 
 **Fork and contribution** · I updated the waypoint editor and packing start pose. The [F2 trajectory repository](https://github.com/KIM-WAN-TAE/f2-screw-insertion) provides the saved insertion approaches and their independent checks.
 
-[`waypoint_telep_ui.py`](waypoint_telep/scripts/waypoint_telep_ui.py) · [`waypoint_curve_generator.py`](waypoint_telep/scripts/waypoint_curve_generator.py) · [`waypoint_telep.launch.py`](waypoint_telep/launch/waypoint_telep.launch.py)
+[Architecture](#system-architecture) · [Quick start](#quick-start)
 
 ## System architecture
 
@@ -20,6 +30,13 @@ flowchart TD
     D -->|No| E["Preview only"]
     D -->|Yes| F["Follower targets"]
 ```
+
+<details>
+<summary>Source files</summary>
+
+[`waypoint_telep_ui.py`](waypoint_telep/scripts/waypoint_telep_ui.py) · [`waypoint_curve_generator.py`](waypoint_telep/scripts/waypoint_curve_generator.py) · [`waypoint_telep.launch.py`](waypoint_telep/launch/waypoint_telep.launch.py)
+
+</details>
 
 ## Quick start
 
