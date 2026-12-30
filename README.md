@@ -16,11 +16,17 @@ Use the SG2 Gazebo launch to check the simulated follower before adding a teleop
 
 **Fork and contribution** · The default branch tracks ROBOTIS packages. My work is on [SG2 relative teleoperation](https://github.com/KIM-WAN-TAE/ai_worker/tree/rl_intern_sg2) and [F2 waypoint planning](https://github.com/KIM-WAN-TAE/ai_worker/tree/rl_intern). Each branch includes its own run instructions.
 
-[Architecture](#system-architecture) · [Quick start](#quick-start)
+[한국어 구조 설명](README.ko.md#시스템-아키텍처) · [Architecture](#system-architecture) · [Quick start](#quick-start)
 
 ## System architecture
 
-The launch file selects the robot model and world, loads the description and starts controllers. Joint state feedback is the first signal to check before introducing a command source.
+[한국어](README.ko.md#시스템-아키텍처) · **English**
+
+Launch an SG2 follower in Gazebo and follow the path from a commanded joint target to measured movement.
+
+1. **Build the scene** · The launch file selects a world and robot model. Gazebo spawns the follower from the links and joints defined in the robot description.
+2. **Connect controllers** · The controller manager starts the joint-state broadcaster and arm controllers. Trajectories from teleoperation or a policy pass through the matching controller to simulated joints.
+3. **Inspect feedback** · The broadcaster reports simulated joint values. If the robot is visible but stationary, check for fresh joint states and then confirm that commands reach the controller input topic.
 
 ```mermaid
 flowchart TD
