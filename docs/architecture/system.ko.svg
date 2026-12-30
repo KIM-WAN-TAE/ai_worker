@@ -1,31 +1,31 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="920" height="566" viewBox="0 0 920 566" role="img" aria-labelledby="title desc" xml:lang="ko" font-family="Arial, Apple SD Gothic Neo, Malgun Gothic, Noto Sans CJK KR, sans-serif">
 <title id="title">F2 · 양팔 경로 계산과 명령 발행 조건</title><desc id="desc">경로 편집기 · 양팔의 기준 위치와 방향 선택 · 시간 설정 · 구간별 속도와 정지 시간 조절 · 관절 경로 계산 · 자세 사이를 곡선으로 잇고 로봇 모델로 각 지점의 관절각 계산 · 경로 미리보기 후 발행 설정 확인 · publish_enabled 값에 따라 실제 명령 전송 여부 결정 · false · 미리보기에서 종료 · 팔로워에 명령을 보내지 않음 · true · 목표 발행 허용 · 실행 경로에서 팔로워에 목표 전달</desc>
-<defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.3" markerHeight="5.3" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#536e89"/></marker></defs>
+<defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.3" markerHeight="5.3" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#2c5a8c"/></marker></defs>
 <rect x="0" y="0" width="920" height="566" rx="9" fill="#fff" stroke="none" stroke-width="1.6"/>
-<text x="30" y="48" font-size="28" fill="#122d48" text-anchor="start" font-weight="700" data-max="807">양팔 경로 계산과 명령 발행 조건</text>
-<text x="890" y="47" font-size="20" fill="#415f7d" text-anchor="end" font-weight="700" data-max="26">F2</text>
-<path d="M30 67H890" fill="none" stroke="#dae4ed" stroke-width="2.6" stroke-linejoin="round"/>
-<rect x="30.0" y="84" width="414.0" height="88" rx="8" fill="#f6f8fb" stroke="#cbd6e3" stroke-width="1.6"/>
-<text x="237.0" y="121" font-size="24" fill="#182e45" text-anchor="middle" font-weight="700" data-max="381.0">경로 편집기</text>
-<text x="237.0" y="150" font-size="20" fill="#30465d" text-anchor="middle" font-weight="400" data-max="382.0">양팔의 기준 위치와 방향 선택</text>
-<rect x="476.0" y="84" width="414.0" height="88" rx="8" fill="#f6f8fb" stroke="#cbd6e3" stroke-width="1.6"/>
-<text x="683.0" y="121" font-size="24" fill="#182e45" text-anchor="middle" font-weight="700" data-max="381.0">시간 설정</text>
-<text x="683.0" y="150" font-size="20" fill="#30465d" text-anchor="middle" font-weight="400" data-max="382.0">구간별 속도와 정지 시간 조절</text>
-<rect x="73.0" y="206" width="774.0" height="88" rx="8" fill="#edf4ff" stroke="#b1ccef" stroke-width="1.6"/>
-<text x="460.0" y="243" font-size="24" fill="#163e75" text-anchor="middle" font-weight="700" data-max="741.0">관절 경로 계산</text>
-<text x="460.0" y="272" font-size="20" fill="#30465d" text-anchor="middle" font-weight="400" data-max="742.0">자세 사이를 곡선으로 잇고 로봇 모델로 각 지점의 관절각 계산</text>
-<path d="M237.0 172V203" fill="none" stroke="#536e89" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#tip)"/>
-<path d="M683.0 172V203" fill="none" stroke="#536e89" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#tip)"/>
-<rect x="73.0" y="328" width="774.0" height="88" rx="8" fill="#fff6e5" stroke="#e6bf72" stroke-width="1.6"/>
-<text x="460.0" y="365" font-size="24" fill="#754107" text-anchor="middle" font-weight="700" data-max="741.0">경로 미리보기 후 발행 설정 확인</text>
-<text x="460.0" y="394" font-size="20" fill="#30465d" text-anchor="middle" font-weight="400" data-max="742.0">publish_enabled 값에 따라 실제 명령 전송 여부 결정</text>
-<path d="M460.0 294V325" fill="none" stroke="#536e89" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#tip)"/>
-<rect x="30.0" y="450" width="414.0" height="88" rx="8" fill="#fff6e5" stroke="#e6bf72" stroke-width="1.6"/>
-<text x="237.0" y="487" font-size="24" fill="#754107" text-anchor="middle" font-weight="700" data-max="381.0">false · 미리보기에서 종료</text>
-<text x="237.0" y="516" font-size="20" fill="#30465d" text-anchor="middle" font-weight="400" data-max="382.0">팔로워에 명령을 보내지 않음</text>
-<rect x="476.0" y="450" width="414.0" height="88" rx="8" fill="#e5f8f1" stroke="#86cbbb" stroke-width="1.6"/>
-<text x="683.0" y="487" font-size="24" fill="#075746" text-anchor="middle" font-weight="700" data-max="381.0">true · 목표 발행 허용</text>
-<text x="683.0" y="516" font-size="20" fill="#30465d" text-anchor="middle" font-weight="400" data-max="382.0">실행 경로에서 팔로워에 목표 전달</text>
-<path d="M237.0 416V447" fill="none" stroke="#536e89" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#tip)"/>
-<path d="M683.0 416V447" fill="none" stroke="#536e89" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#tip)"/>
+<text x="30" y="48" font-size="28" fill="#152b42" text-anchor="start" font-weight="700" data-max="807">양팔 경로 계산과 명령 발행 조건</text>
+<text x="890" y="47" font-size="20" fill="#2c5a8c" text-anchor="end" font-weight="700" data-max="26">F2</text>
+<path d="M30 67H890" fill="none" stroke="#cdddef" stroke-width="2.6" stroke-linejoin="round"/>
+<rect x="30.0" y="84" width="414.0" height="88" rx="8" fill="#f3f7fb" stroke="#96b9de" stroke-width="1.6"/>
+<text x="237.0" y="121" font-size="24" fill="#18324e" text-anchor="middle" font-weight="700" data-max="381.0">경로 편집기</text>
+<text x="237.0" y="150" font-size="20" fill="#1f3f61" text-anchor="middle" font-weight="400" data-max="382.0">양팔의 기준 위치와 방향 선택</text>
+<rect x="476.0" y="84" width="414.0" height="88" rx="8" fill="#f3f7fb" stroke="#96b9de" stroke-width="1.6"/>
+<text x="683.0" y="121" font-size="24" fill="#18324e" text-anchor="middle" font-weight="700" data-max="381.0">시간 설정</text>
+<text x="683.0" y="150" font-size="20" fill="#1f3f61" text-anchor="middle" font-weight="400" data-max="382.0">구간별 속도와 정지 시간 조절</text>
+<rect x="73.0" y="206" width="774.0" height="88" rx="8" fill="#e0eaf5" stroke="#709fd2" stroke-width="1.6"/>
+<text x="460.0" y="243" font-size="24" fill="#18324e" text-anchor="middle" font-weight="700" data-max="741.0">관절 경로 계산</text>
+<text x="460.0" y="272" font-size="20" fill="#1f3f61" text-anchor="middle" font-weight="400" data-max="742.0">자세 사이를 곡선으로 잇고 로봇 모델로 각 지점의 관절각 계산</text>
+<path d="M237.0 172V203" fill="none" stroke="#2c5a8c" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#tip)"/>
+<path d="M683.0 172V203" fill="none" stroke="#2c5a8c" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#tip)"/>
+<rect x="73.0" y="328" width="774.0" height="88" rx="8" fill="#bdd3ea" stroke="#3c7bbe" stroke-width="1.6"/>
+<text x="460.0" y="365" font-size="24" fill="#162d46" text-anchor="middle" font-weight="700" data-max="741.0">경로 미리보기 후 발행 설정 확인</text>
+<text x="460.0" y="394" font-size="20" fill="#1f3f61" text-anchor="middle" font-weight="400" data-max="742.0">publish_enabled 값에 따라 실제 명령 전송 여부 결정</text>
+<path d="M460.0 294V325" fill="none" stroke="#2c5a8c" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#tip)"/>
+<rect x="30.0" y="450" width="414.0" height="88" rx="8" fill="#bdd3ea" stroke="#3c7bbe" stroke-width="1.6"/>
+<text x="237.0" y="487" font-size="24" fill="#162d46" text-anchor="middle" font-weight="700" data-max="381.0">false · 미리보기에서 종료</text>
+<text x="237.0" y="516" font-size="20" fill="#1f3f61" text-anchor="middle" font-weight="400" data-max="382.0">팔로워에 명령을 보내지 않음</text>
+<rect x="476.0" y="450" width="414.0" height="88" rx="8" fill="#22466d" stroke="#22466d" stroke-width="1.6"/>
+<text x="683.0" y="487" font-size="24" fill="#ffffff" text-anchor="middle" font-weight="700" data-max="381.0">true · 목표 발행 허용</text>
+<text x="683.0" y="516" font-size="20" fill="#e8eff8" text-anchor="middle" font-weight="400" data-max="382.0">실행 경로에서 팔로워에 목표 전달</text>
+<path d="M237.0 416V447" fill="none" stroke="#2c5a8c" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#tip)"/>
+<path d="M683.0 416V447" fill="none" stroke="#2c5a8c" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#tip)"/>
 </svg>
