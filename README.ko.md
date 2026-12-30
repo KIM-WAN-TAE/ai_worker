@@ -8,9 +8,9 @@
 
 **한국어** · [English](README.md#system-architecture)
 
-SG2가 자동 동작 중일 때 작업자가 Mini Leader로 개입하면, 현재 팔 자세를 기준으로 수동 명령을 만들고 제어권을 넘깁니다.
+수동 조작을 시작할 때 이전 목표를 재사용하면 그동안 자동으로 움직인 거리가 명령에 섞일 수 있습니다. 브리지는 대기 중에도 **실제 관절값으로 기준 자세를 갱신**하고, 자동으로 복귀할 때는 남은 수동 궤적을 취소합니다.
 
-[![SG2 · 자동 동작 중 작업자가 개입하는 방법](docs/architecture/system.ko.svg)](docs/architecture/system.ko.svg)
+[![SG2 · 수동 개입 전후의 관절 기준 동기화](docs/architecture/system.ko.svg)](docs/architecture/system.ko.svg)
 
 <details>
 <summary>단계별 동작 설명</summary>

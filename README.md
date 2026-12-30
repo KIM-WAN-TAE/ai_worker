@@ -22,9 +22,9 @@ Use this branch when an operator needs to correct a policy mid-task without firs
 
 [한국어](README.ko.md#시스템-아키텍처) · **English**
 
-When an operator intervenes during automatic motion, SG2 uses its measured pose as the reference for Mini Leader control.
+Reusing an old manual target would include motion that occurred under automatic control. The bridge **refreshes the reference from measured joints** while idle and cancels pending manual motion before switching back.
 
-[![SG2 · Taking manual control during automatic motion](docs/architecture/system.svg)](docs/architecture/system.svg)
+[![SG2 · Synchronizing joint references during manual takeover](docs/architecture/system.svg)](docs/architecture/system.svg)
 
 <details>
 <summary>How each step works</summary>
