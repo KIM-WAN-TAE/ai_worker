@@ -8,9 +8,9 @@
 
 **한국어** · [English](README.md#system-architecture)
 
-F2 양팔의 시작점과 끝점 사이에 어떤 자세가 필요한지 계산하고, 로봇에 명령을 보내기 전에 경로를 확인합니다.
+기준점과 속도를 바꾸면 양팔의 관절 경로를 다시 계산합니다. **`publish_enabled:=false`로 미리보기**를 실행하면 팔로워에 명령을 보내지 않고 경로를 검토할 수 있습니다. 실제 작업대의 충돌 여유는 별도로 확인합니다.
 
-[![F2 · 두 팔의 경로를 먼저 확인하고 실행하기](docs/architecture/system.ko.svg)](docs/architecture/system.ko.svg)
+[![F2 · 양팔 경로 계산과 명령 발행 조건](docs/architecture/system.ko.svg)](docs/architecture/system.ko.svg)
 
 <details>
 <summary>단계별 동작 설명</summary>

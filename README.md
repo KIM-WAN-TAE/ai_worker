@@ -22,9 +22,9 @@ Use this editor to change how two arms approach a task and inspect their interme
 
 [한국어](README.ko.md#시스템-아키텍처) · **English**
 
-Plan the intermediate poses between the start and end of an F2 bimanual motion and inspect them before issuing commands.
+Changing anchors or timing recomputes both joint paths. **Preview with `publish_enabled:=false`** to inspect the trajectory without commanding the follower. Physical clearance at the workbench requires a separate check.
 
-[![F2 · Previewing both arm paths before execution](docs/architecture/system.svg)](docs/architecture/system.svg)
+[![F2 · Planning both arm paths and controlling publication](docs/architecture/system.svg)](docs/architecture/system.svg)
 
 <details>
 <summary>How each step works</summary>
