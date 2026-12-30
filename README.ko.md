@@ -10,9 +10,19 @@
 
 SG2가 자동 동작 중일 때 작업자가 Mini Leader로 개입하면, 현재 팔 자세를 기준으로 수동 명령을 만들고 제어권을 넘깁니다.
 
+[![SG2 · 자동 동작 중 작업자가 개입하는 방법](docs/architecture/system.ko.svg)](docs/architecture/system.ko.svg)
+
+<details>
+<summary>단계별 동작 설명</summary>
+
 1. **기준 동기화** · 브리지가 팔로워의 관절 피드백과 현재 제어원을 확인합니다. 대기 중 최신 자세로 기준을 맞춰 이전 수동 조작의 마지막 목표가 다시 적용되지 않게 합니다.
 2. **제어권 선택** · 리더가 기준점에서 움직인 만큼을 팔 목표로 변환합니다. 중재기는 정책과 수동 입력을 따로 받고 요청한 모드에 필요한 양팔 명령이 유효하고 최신인지 검사합니다.
 3. **실행과 복귀** · 선택된 명령이 팔로워에 전달되고 실제 관절값이 브리지로 돌아옵니다. 자동 제어로 복귀할 때는 남은 수동 궤적을 취소한 뒤 제어원을 전환합니다.
+
+</details>
+
+<details>
+<summary>세부 처리 흐름 보기 · Mermaid</summary>
 
 ```mermaid
 flowchart TD
@@ -22,6 +32,8 @@ flowchart TD
     C -->|selected target| E["SG2 follower"]
     E -->|measured pose| B
 ```
+
+</details>
 
 <details>
 <summary>관련 소스와 인터페이스</summary>

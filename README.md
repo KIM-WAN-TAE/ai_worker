@@ -24,9 +24,19 @@ Use this branch when an operator needs to correct a policy mid-task without firs
 
 When an operator intervenes during automatic motion, SG2 uses its measured pose as the reference for Mini Leader control.
 
+[![SG2 · Taking manual control during automatic motion](docs/architecture/system.svg)](docs/architecture/system.svg)
+
+<details>
+<summary>How each step works</summary>
+
 1. **Synchronize the reference** · The bridge reads joint feedback and the active source. While waiting, it refreshes the reference from recent measurements so an old teleoperation target is not replayed.
 2. **Select the source** · Convert leader displacement into arm targets. The arbiter receives policy and manual inputs separately and checks the validity and freshness of the arm commands required by the requested mode.
 3. **Execute and return** · Selected targets reach the follower and measured joints return to the bridge. When returning to automatic control, cancel pending manual motion before switching the source.
+
+</details>
+
+<details>
+<summary>View detailed flow · Mermaid</summary>
 
 ```mermaid
 flowchart TD
@@ -36,6 +46,8 @@ flowchart TD
     C -->|selected target| E["SG2 follower"]
     E -->|measured pose| B
 ```
+
+</details>
 
 <details>
 <summary>Source files</summary>
