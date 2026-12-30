@@ -16,11 +16,17 @@ Use this branch when an operator needs to correct a policy mid-task without firs
 
 **Fork and contribution** · I integrated relative teleoperation, camera zoom and command arbitration. The [isolated SG2 timing example](https://github.com/KIM-WAN-TAE/sg2-screw-insertion) exercises policy delays separately.
 
-[Architecture](#system-architecture) · [Quick start](#quick-start)
+[한국어 구조 설명](README.ko.md#시스템-아키텍처) · [Architecture](#system-architecture) · [Quick start](#quick-start)
 
 ## System architecture
 
-Check the measured pose at takeover before diagnosing the policy. A discontinuity can enter through the reference pose even when the planned curve is smooth.
+[한국어](README.ko.md#시스템-아키텍처) · **English**
+
+When an operator intervenes during automatic motion, SG2 uses its measured pose as the reference for Mini Leader control.
+
+1. **Synchronize the reference** · The bridge reads joint feedback and the active source. While waiting, it refreshes the reference from recent measurements so an old teleoperation target is not replayed.
+2. **Select the source** · Convert leader displacement into arm targets. The arbiter receives policy and manual inputs separately and checks the validity and freshness of the arm commands required by the requested mode.
+3. **Execute and return** · Selected targets reach the follower and measured joints return to the bridge. When returning to automatic control, cancel pending manual motion before switching the source.
 
 ```mermaid
 flowchart TD
