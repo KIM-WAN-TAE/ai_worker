@@ -24,9 +24,19 @@ Use the SG2 Gazebo launch to check the simulated follower before adding a teleop
 
 Launch an SG2 follower in Gazebo and follow the path from a commanded joint target to measured movement.
 
+[![AI Worker · Moving the simulated SG2 and reading its joints](docs/architecture/system.svg)](docs/architecture/system.svg)
+
+<details>
+<summary>How each step works</summary>
+
 1. **Build the scene** · The launch file selects a world and robot model. Gazebo spawns the follower from the links and joints defined in the robot description.
 2. **Connect controllers** · The controller manager starts the joint-state broadcaster and arm controllers. Trajectories from teleoperation or a policy pass through the matching controller to simulated joints.
 3. **Inspect feedback** · The broadcaster reports simulated joint values. If the robot is visible but stationary, check for fresh joint states and then confirm that commands reach the controller input topic.
+
+</details>
+
+<details>
+<summary>View detailed flow · Mermaid</summary>
 
 ```mermaid
 flowchart TD
@@ -36,6 +46,8 @@ flowchart TD
     D -->|joint targets| C
     C -->|state| E["Joint state broadcaster"]
 ```
+
+</details>
 
 <details>
 <summary>Source files</summary>

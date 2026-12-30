@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="566" viewBox="0 0 920 566" role="img" aria-labelledby="title desc" xml:lang="en" font-family="Arial, Apple SD Gothic Neo, Malgun Gothic, Noto Sans CJK KR, sans-serif">
+<title id="title">AI Worker · Moving the simulated SG2 and reading its joints</title><desc id="desc">Gazebo launch · Select the world and the SG2 robot model · Spawn the robot · Read links and joints from the model · Start controllers · Load arm control and state reporting · Drive the simulated follower · Apply teleoperation or policy targets through the arm controller · Inspect joint feedback · Check that reported joint positions change with the commands</desc>
+<defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.3" markerHeight="5.3" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#536e89"/></marker></defs>
+<rect x="0" y="0" width="920" height="566" rx="15" fill="#fff" stroke="none" stroke-width="1.6"/>
+<rect x="26" y="23" width="125" height="38" rx="7" fill="#163451" stroke="none" stroke-width="1.6"/>
+<text x="88.5" y="49" font-size="21" fill="white" text-anchor="middle" font-weight="700" data-max="109">AI Worker</text>
+<text x="170" y="51" font-size="28" fill="#122d48" text-anchor="start" font-weight="700" data-max="717">Moving the simulated SG2 and reading its joints</text>
+<rect x="95.0" y="84" width="730.0" height="88" rx="12" fill="#f6f8fb" stroke="#cbd6e3" stroke-width="1.6"/>
+<path transform="translate(112.0 112.16) scale(1.32)" d="M5 2H14L20 8V22H5ZM14 2V8H20M9 12H16M9 16H16" fill="none" stroke="#475f78" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="158.0" y="121" font-size="24" fill="#182e45" text-anchor="start" font-weight="700" data-max="650.0">Gazebo launch</text>
+<text x="158.0" y="150" font-size="19.7" fill="#30465d" text-anchor="start" font-weight="400" data-max="650.0">Select the world and the SG2 robot model</text>
+<rect x="30.0" y="206" width="414.0" height="88" rx="12" fill="#edf4ff" stroke="#b1ccef" stroke-width="1.6"/>
+<path transform="translate(47.0 234.16) scale(1.32)" d="M12 2L22 7V17L12 22L2 17V7ZM2 7L12 12L22 7M12 12V22M7 4.5L17 9.5" fill="none" stroke="#255eb0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="93.0" y="243" font-size="24" fill="#163e75" text-anchor="start" font-weight="700" data-max="334.0">Spawn the robot</text>
+<text x="93.0" y="272" font-size="19.7" fill="#30465d" text-anchor="start" font-weight="400" data-max="334.0">Read links and joints from the model</text>
+<rect x="476.0" y="206" width="414.0" height="88" rx="12" fill="#edf4ff" stroke="#b1ccef" stroke-width="1.6"/>
+<path transform="translate(493.0 234.16) scale(1.32)" d="M3 7H21M17 3L21 7L17 11M21 17H3M7 13L3 17L7 21" fill="none" stroke="#255eb0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="539.0" y="243" font-size="24" fill="#163e75" text-anchor="start" font-weight="700" data-max="334.0">Start controllers</text>
+<text x="539.0" y="272" font-size="19.7" fill="#30465d" text-anchor="start" font-weight="400" data-max="334.0">Load arm control and state reporting</text>
+<path d="M237.0 172V203" fill="none" stroke="#536e89" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#tip)"/>
+<path d="M683.0 172V203" fill="none" stroke="#536e89" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#tip)"/>
+<rect x="95.0" y="328" width="730.0" height="88" rx="12" fill="#edf4ff" stroke="#b1ccef" stroke-width="1.6"/>
+<path transform="translate(112.0 356.16) scale(1.32)" d="M2 21H16M4 21L5 18H13L14 21M6 18L3 10L7 7L11 17M6 7L15 3L18 6L9 11M17 6L19 9M16 14L16 10L21 8L23 11M7 9H7.1M15 6H15.1" fill="none" stroke="#255eb0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="158.0" y="365" font-size="24" fill="#163e75" text-anchor="start" font-weight="700" data-max="650.0">Drive the simulated follower</text>
+<text x="158.0" y="394" font-size="19.7" fill="#30465d" text-anchor="start" font-weight="400" data-max="650.0">Apply teleoperation or policy targets through the arm controller</text>
+<path d="M237.0 294V325" fill="none" stroke="#536e89" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#tip)"/>
+<path d="M683.0 294V325" fill="none" stroke="#536e89" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#tip)"/>
+<rect x="95.0" y="450" width="730.0" height="88" rx="12" fill="#e5f8f1" stroke="#86cbbb" stroke-width="1.6"/>
+<path transform="translate(112.0 478.16) scale(1.32)" d="M1 12H6L9 3L14 21L17 12H23" fill="none" stroke="#00755f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="158.0" y="487" font-size="24" fill="#075746" text-anchor="start" font-weight="700" data-max="650.0">Inspect joint feedback</text>
+<text x="158.0" y="516" font-size="19.7" fill="#30465d" text-anchor="start" font-weight="400" data-max="650.0">Check that reported joint positions change with the commands</text>
+<path d="M460.0 416V447" fill="none" stroke="#536e89" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#tip)"/>
+</svg>
