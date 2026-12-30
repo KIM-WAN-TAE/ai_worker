@@ -16,11 +16,17 @@ Use this editor to change how two arms approach a task and inspect their interme
 
 **Fork and contribution** · I updated the waypoint editor and packing start pose. The [F2 trajectory repository](https://github.com/KIM-WAN-TAE/f2-screw-insertion) provides the saved insertion approaches and their independent checks.
 
-[Architecture](#system-architecture) · [Quick start](#quick-start)
+[한국어 구조 설명](README.ko.md#시스템-아키텍처) · [Architecture](#system-architecture) · [Quick start](#quick-start)
 
 ## System architecture
 
-Preview is the default. The curve tests check interpolation independently of the ROS graph. Joint feasibility and physical clearance still depend on the robot model and scene.
+[한국어](README.ko.md#시스템-아키텍처) · **English**
+
+Plan the intermediate poses between the start and end of an F2 bimanual motion and inspect them before issuing commands.
+
+1. **Edit anchors** · Set left and right arm waypoints in the browser. Adjust segment speed and dwell time to control when each arm moves or pauses.
+2. **Compute a path** · The curve generator interpolates position and orientation between anchors. Use the robot model and current state to solve intermediate joint angles and preview the trajectory.
+3. **Gate publication** · With `publish_enabled:=false` the path ends at preview. Follower targets require publication to be enabled. Interpolation tests cannot establish clearance in the physical workcell.
 
 ```mermaid
 flowchart TD
