@@ -8,9 +8,9 @@
 
 **한국어** · [English](README.md#system-architecture)
 
-SG2 팔로워를 Gazebo에 띄운 뒤 명령이 관절 움직임으로 바뀌고 다시 상태로 관측되는 과정을 확인합니다.
+Gazebo에 SG2가 보이면 로봇 모델이 로드된 것입니다. **제어기가 명령을 실행했는지** 확인하려면 팔에 보낸 목표와 상태 발행기가 돌려주는 관절값을 비교합니다.
 
-[![AI Worker · 가상 SG2를 움직이고 관절값 확인하기](docs/architecture/system.ko.svg)](docs/architecture/system.ko.svg)
+[![AI Worker · Gazebo에서 SG2 명령과 관절 상태 확인](docs/architecture/system.ko.svg)](docs/architecture/system.ko.svg)
 
 <details>
 <summary>단계별 동작 설명</summary>

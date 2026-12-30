@@ -22,9 +22,9 @@ Use the SG2 Gazebo launch to check the simulated follower before adding a teleop
 
 [한국어](README.ko.md#시스템-아키텍처) · **English**
 
-Launch an SG2 follower in Gazebo and follow the path from a commanded joint target to measured movement.
+Seeing SG2 in Gazebo confirms that the model loaded. To check **whether the controller executed a command**, compare its target with the joint positions reported by the state broadcaster.
 
-[![AI Worker · Moving the simulated SG2 and reading its joints](docs/architecture/system.svg)](docs/architecture/system.svg)
+[![AI Worker · Checking SG2 commands and joint feedback in Gazebo](docs/architecture/system.svg)](docs/architecture/system.svg)
 
 <details>
 <summary>How each step works</summary>
