@@ -24,9 +24,19 @@ Use this editor to change how two arms approach a task and inspect their interme
 
 Plan the intermediate poses between the start and end of an F2 bimanual motion and inspect them before issuing commands.
 
+[![F2 · Previewing both arm paths before execution](docs/architecture/system.svg)](docs/architecture/system.svg)
+
+<details>
+<summary>How each step works</summary>
+
 1. **Edit anchors** · Set left and right arm waypoints in the browser. Adjust segment speed and dwell time to control when each arm moves or pauses.
 2. **Compute a path** · The curve generator interpolates position and orientation between anchors. Use the robot model and current state to solve intermediate joint angles and preview the trajectory.
 3. **Gate publication** · With `publish_enabled:=false` the path ends at preview. Follower targets require publication to be enabled. Interpolation tests cannot establish clearance in the physical workcell.
+
+</details>
+
+<details>
+<summary>View detailed flow · Mermaid</summary>
 
 ```mermaid
 flowchart TD
@@ -36,6 +46,8 @@ flowchart TD
     D -->|No| E["Preview only"]
     D -->|Yes| F["Follower targets"]
 ```
+
+</details>
 
 <details>
 <summary>Source files</summary>
